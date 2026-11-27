@@ -11,12 +11,12 @@ Analyzing Verilog file 'C:\Git\TangMega138KPro\sdcard2dvi\src\gowin_pll_dvi\gowi
 Analyzing Verilog file 'C:\Git\TangMega138KPro\sdcard2dvi\src\pll_init.v'
 Analyzing Verilog file 'C:\Git\TangMega138KPro\sdcard2dvi\src\sd_reader.sv'
 Analyzing Verilog file 'C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv'
-Undeclared symbol 'out_de', assumed default net type 'wire'("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":287)
-Undeclared symbol 'vout_den', assumed default net type 'wire'("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":288)
-Undeclared symbol 'vout_data', assumed default net type 'wire'("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":289)
-WARN  (EX3638) : 'out_de' is already implicitly declared on line 287("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":359)
-WARN  (EX3638) : 'vout_den' is already implicitly declared on line 288("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":361)
-WARN  (EX3638) : 'vout_data' is already implicitly declared on line 289("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":362)
+Undeclared symbol 'out_de', assumed default net type 'wire'("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":317)
+Undeclared symbol 'vout_den', assumed default net type 'wire'("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":318)
+Undeclared symbol 'vout_data', assumed default net type 'wire'("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":319)
+WARN  (EX3638) : 'out_de' is already implicitly declared on line 317("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":389)
+WARN  (EX3638) : 'vout_den' is already implicitly declared on line 318("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":391)
+WARN  (EX3638) : 'vout_data' is already implicitly declared on line 319("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":392)
 Analyzing Verilog file 'C:\Git\TangMega138KPro\sdcard2dvi\src\vga_timing.sv'
 Analyzing Verilog file 'C:\Git\TangMega138KPro\sdcard2dvi\src\video_frame_buffer\video_frame_buffer.v'
 Compiling module 'top'("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":22)
@@ -33,11 +33,11 @@ Compiling module 'Video_Frame_Buffer_Top'("C:\Git\TangMega138KPro\sdcard2dvi\src
 Compiling module '**'("C:\Git\TangMega138KPro\sdcard2dvi\src\video_frame_buffer\video_frame_buffer.v":5743)
 Compiling module 'DDR3_Memory_Interface_Top'("C:\Git\TangMega138KPro\sdcard2dvi\src\ddr3_memory_interface\ddr3_memory_interface.v":28349)
 Compiling module '**'("C:\Git\TangMega138KPro\sdcard2dvi\src\ddr3_memory_interface\ddr3_memory_interface.v":28348)
-WARN  (EX3670) : Actual bit length 16 differs from formal bit length 15 for port 'O_ddr_addr'("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":336)
+WARN  (EX3670) : Actual bit length 16 differs from formal bit length 15 for port 'O_ddr_addr'("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":366)
 Compiling module 'vga_timing'("C:\Git\TangMega138KPro\sdcard2dvi\src\vga_timing.sv":2)
-WARN  (EX3791) : Expression size 13 truncated to fit in target size 12("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":436)
-WARN  (EX3791) : Expression size 32 truncated to fit in target size 24("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":437)
-WARN  (EX3791) : Expression size 26 truncated to fit in target size 24("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":438)
+WARN  (EX3791) : Expression size 13 truncated to fit in target size 12("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":466)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 24("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":467)
+WARN  (EX3791) : Expression size 26 truncated to fit in target size 24("C:\Git\TangMega138KPro\sdcard2dvi\src\top.sv":468)
 Compiling module 'DVI_TX_Top'("C:\Git\TangMega138KPro\sdcard2dvi\src\dvi_tx\dvi_tx.v":1091)
 Compiling module '**'("C:\Git\TangMega138KPro\sdcard2dvi\src\dvi_tx\dvi_tx.v":1090)
 NOTE  (EX0101) : Current top module is "top"

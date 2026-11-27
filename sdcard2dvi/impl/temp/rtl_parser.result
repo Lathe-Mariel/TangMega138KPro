@@ -49,7 +49,7 @@
    },
    {
     "InstFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/top.sv",
-    "InstLine" : 181,
+    "InstLine" : 203,
     "InstName" : "u_sd_reader",
     "ModuleFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/sd_reader.sv",
     "ModuleLine" : 15,
@@ -57,7 +57,7 @@
    },
    {
     "InstFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/top.sv",
-    "InstLine" : 205,
+    "InstLine" : 227,
     "InstName" : "u_bmp_parser",
     "ModuleFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/bmp_parser.sv",
     "ModuleLine" : 24,
@@ -65,7 +65,7 @@
    },
    {
     "InstFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/top.sv",
-    "InstLine" : 230,
+    "InstLine" : 252,
     "InstName" : "u_frame_writer",
     "ModuleFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/frame_writer.sv",
     "ModuleLine" : 18,
@@ -73,7 +73,7 @@
    },
    {
     "InstFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/top.sv",
-    "InstLine" : 267,
+    "InstLine" : 289,
     "InstName" : "vfb_instance",
     "ModuleFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/video_frame_buffer/video_frame_buffer.v",
     "ModuleLine" : 5744,
@@ -91,7 +91,7 @@
    },
    {
     "InstFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/top.sv",
-    "InstLine" : 308,
+    "InstLine" : 338,
     "InstName" : "u_ddr3",
     "ModuleFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/ddr3_memory_interface/ddr3_memory_interface.v",
     "ModuleLine" : 28349,
@@ -109,7 +109,7 @@
    },
    {
     "InstFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/top.sv",
-    "InstLine" : 365,
+    "InstLine" : 395,
     "InstName" : "u_vga_timing",
     "ModuleFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/vga_timing.sv",
     "ModuleLine" : 2,
@@ -117,7 +117,7 @@
    },
    {
     "InstFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/top.sv",
-    "InstLine" : 460,
+    "InstLine" : 490,
     "InstName" : "u_dvi_tx",
     "ModuleFile" : "C:/Git/TangMega138KPro/sdcard2dvi/src/dvi_tx/dvi_tx.v",
     "ModuleLine" : 1091,

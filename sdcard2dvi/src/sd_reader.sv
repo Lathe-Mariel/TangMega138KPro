@@ -42,7 +42,11 @@ module sd_reader (
     localparam logic [47:0] CMD0   = {8'h40, 8'h00, 8'h00, 8'h00, 8'h00, 8'h95};
     localparam logic [47:0] CMD8   = {8'h48, 8'h00, 8'h00, 8'h01, 8'hAA, 8'h87};
     localparam logic [47:0] CMD55  = {8'h77, 8'h00, 8'h00, 8'h00, 8'h00, 8'hFF};
-    localparam logic [47:0] ACMD41 = {8'h69, 8'h40, 8'h00, 8'h00, 8'h00, 8'hFF};
+    // ACMD41 (SD_SEND_OP_COND): HCS=1 + 電圧ウィンドウ 2.7-3.6V (0x40FF8000)。
+    // 旧実装は 0x40000000 (HCSのみ) で、多くのカードは電圧指定がないと
+    // 永遠に R1=0x01 (idle) を返し続け、初期化が完了しない
+    // (GAO実測: CMD55応答=0x01 正常、ACMD41応答=0x01 が8398回継続)。
+    localparam logic [47:0] ACMD41 = {8'h69, 8'h40, 8'hFF, 8'h80, 8'h00, 8'hFF};
 
     // ========================================================================
     // 状態定義 (初期化 + 読み出しを統合)
@@ -202,6 +206,7 @@ module sd_reader (
     logic [7:0]  acmd41_tries;
     logic [9:0]  data_cnt;
     logic [9:0]  crc_cnt;
+    logic [2:0]  r7_cnt;       // CMD8 R7 応答の読み捨てカウンタ (0..4)
 
     always_ff @(posedge clk_ref or negedge rst_n) begin
         if (!rst_n)
@@ -239,9 +244,16 @@ module sd_reader (
             end
 
             ST_WAIT_CMD8: begin
-                if (rx_byte_ready)
-                    next_state = ST_SEND_CMD55;
-                else if (over_time_cnt == 25'd25_000_000)
+                // CMD8 の応答は R7 = 5バイト (0x01 + echo[31:0] + CRC)。
+                // 従来は先頭 1 バイトだけ読んで CMD55 に進むため、残り 4 バイト
+                // (00 01 AA CRC) がストリーミング中のまま CMD55 の「応答」として
+                // 誤読され、CMD55/ACMD41 シーケンスが崩壊してカードが idle のまま
+                // になっていた (GAO実測で確認)。
+                // → 先頭 1 バイトを読んだ後、残り 4 バイトを読み捨ててから CMD55 へ。
+                if (rx_byte_ready) begin
+                    if (r7_cnt == 3'd4)
+                        next_state = ST_SEND_CMD55;
+                end else if (over_time_cnt == 25'd25_000_000)
                     next_state = ST_SEND_CMD8;
             end
 
@@ -312,6 +324,7 @@ module sd_reader (
             acmd41_tries  <= 8'd0;
             data_cnt      <= 10'd0;
             crc_cnt       <= 10'd0;
+            r7_cnt        <= 3'd0;
             sd_cs_n       <= 1'b1;
             data          <= 8'h00;
             data_valid    <= 1'b0;
@@ -340,6 +353,12 @@ module sd_reader (
                 over_time_cnt <= over_time_cnt + 1'b1;
             else
                 over_time_cnt <= 25'd0;
+
+            // CMD8 R7 残りバイト読み捨てカウンタ
+            if (state == ST_WAIT_CMD8 && rx_byte_ready)
+                r7_cnt <= r7_cnt + 3'd1;
+            else if (state != ST_WAIT_CMD8)
+                r7_cnt <= 3'd0;
 
             // 初期化完了
             if (state == ST_INIT_DONE) begin

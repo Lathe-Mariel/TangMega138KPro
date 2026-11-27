@@ -145,8 +145,15 @@ assign sd_dat2 = 1'b1;
     reg  [31:0] block_cnt;    // 次に読むブロック番号
     reg  [31:0] block_addr;   // 実際に読むブロック番号 (read_req 時にラッチ)
     reg         read_req;
-    reg         sd_done;      // 画像読出し完了 (frame_done ラッチ)
+    reg         sd_done;      // 全パス完了
     reg         rd_pending;   // read_req 発行済み (SD側が受付開始するまで)
+    reg  [1:0]  pass_cnt;     // 完了した書込パス数 (0..3)
+    reg         pipe_rst_n;   // パス間のパイプラインリセット
+
+    // 3パス書き込み: VFB は 3 フレームバッファ構成のため、静止画を 1 回しか
+    // 書かないと 2/3 のバッファが未書き込み(白)になり読み出しでちらつく。
+    // 画像を 3 回書き込んで全バッファを埋め、3 回目で停止する。
+    localparam [1:0] N_PASSES = 2'd3;
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -155,15 +162,32 @@ assign sd_dat2 = 1'b1;
             read_req   <= 1'b0;
             sd_done    <= 1'b0;
             rd_pending <= 1'b0;
+            pass_cnt   <= 2'd0;
+            pipe_rst_n <= 1'b1;
         end else begin
             read_req <= 1'b0;   // デフォルト: パルスは1クロック
 
-            if (!sd_done && !frame_done) begin
-                if (!rd_pending && !sd_busy && block_cnt < MAX_BLOCKS) begin
+            if (!sd_done) begin
+                if (frame_done) begin
+                    // 1パス分の書込完了
+                    if (pass_cnt == N_PASSES - 2'd1) begin
+                        // 3 回目の frame_done → 全パス完了
+                        sd_done <= 1'b1;
+                    end else begin
+                        // 次パスへ: パイプラインをリセットして先頭ブロックから
+                        pass_cnt   <= pass_cnt + 2'd1;
+                        pipe_rst_n <= 1'b0;
+                        block_cnt  <= 32'd0;
+                        block_addr <= 32'd0;
+                        rd_pending <= 1'b0;
+                    end
+                end else if (!pipe_rst_n) begin
+                    // リセット解除 (bmp_parser/frame_writer が確実にリセットされる幅)
+                    pipe_rst_n <= 1'b1;
+                end else if (!rd_pending && !sd_busy && block_cnt < MAX_BLOCKS) begin
                     // 次のブロックを読む。ブロック番号を block_addr にラッチして
-                    // から block_cnt を進める (同時に進めると SD 側が読む番号が
-                    // 1 つずれて先頭ブロックが飛ばされる)。busy は read_req より
-                    // 1 クロック遅れるため rd_pending で二重発行も防ぐ。
+                    // から block_cnt を進める。busy は read_req より 1 クロック
+                    // 遅れるため rd_pending で二重発行も防ぐ。
                     read_req   <= 1'b1;
                     block_addr <= block_cnt;
                     block_cnt  <= block_cnt + 32'd1;
@@ -172,8 +196,6 @@ assign sd_dat2 = 1'b1;
                     // SD 側が読み出しを開始した。busy が下がるのを待って次へ。
                     rd_pending <= 1'b0;
                 end
-            end else if (frame_done) begin
-                sd_done <= 1'b1;   // 画像読出し完了
             end
         end
     end
@@ -204,7 +226,7 @@ assign sd_dat2 = 1'b1;
 
     bmp_parser u_bmp_parser (
         .clk       (clk),
-        .rst_n     (rst_n),
+        .rst_n     (rst_n & pipe_rst_n),   // パス間でヘッダ位置をリセット
         .in_data   (sd_byte),
         .in_valid  (sd_byte_valid),
         .px_x      (),
@@ -229,7 +251,7 @@ assign sd_dat2 = 1'b1;
 
     frame_writer u_frame_writer (
         .clk        (clk),
-        .rst_n      (rst_n),
+        .rst_n      (rst_n & pipe_rst_n),   // パス間で画素カウンタ/wr_haltをリセット
         .px_r       (bmp_px_r),
         .px_g       (bmp_px_g),
         .px_b       (bmp_px_b),
@@ -283,7 +305,15 @@ assign sd_dat2 = 1'b1;
         // VFB の読み出し側 vs_n は非アクティブ(High)に固定してフリーラン読み出しにする。
         // リファレンス HDMI2HDMI でも未接続(フローティング)にしており、vs_n を接続すると
         // フレーム境界を誤検出して「1フレームの途中で先頭に戻る」現象が起きる。
-        .I_vout0_vs_n         (1'b1),
+        // VFB読み出し側 vs_n: 常時Low固定。
+        // VFBネットリスト解読の結果 (video_frame_buffer.vo):
+        //   n39 = LUT2(I_vout0_vs_n, I_vout0_de, INIT=0x8)
+        //     → vs_n=1 && de=0 (ブランキング) のとき読み出しバッファが回転する。
+        //   vs_n=1 固定だと毎フレーム3バッファを巡回し、書き込み停止後に
+        //   2/3の確率で未書き込み(白)バッファを表示してしまう。
+        //   vs_n=0 固定なら回転条件が成立せず読み出しバッファが固定される。
+        //   3パス書き込みで全バッファに画像があるため、どのバッファでも映る。
+        .I_vout0_vs_n         (1'b0),
         .I_vout0_de           (out_de),
         .O_vout0_den          (vout_den),
         .O_vout0_data         (vout_data),

@@ -1,0 +1,33 @@
+GowinSynthesis start
+Running parser ...
+Analyzing Verilog file 'C:\Git\TangMega138KPro\shader_muse\gowin\src\dvi_tx.v'
+Analyzing Verilog file 'C:\Git\TangMega138KPro\shader_muse\gowin\src\gowin_pll\gowin_pll.v'
+Analyzing Verilog file 'C:\Git\TangMega138KPro\shader_muse\gowin\src\gowin_pll\gowin_pll_mod.v'
+Analyzing Verilog file 'C:\Git\TangMega138KPro\shader_muse\gowin\src\pll_init.v'
+Analyzing Verilog file 'C:\Git\TangMega138KPro\shader_muse\gowin\src\test_pattern.v'
+Analyzing Verilog file 'C:\Git\TangMega138KPro\shader_muse\gowin\src\tmds_encoder.v'
+Analyzing Verilog file 'C:\Git\TangMega138KPro\shader_muse\gowin\src\top.v'
+Analyzing Verilog file 'C:\Git\TangMega138KPro\shader_muse\gowin\src\video_timing.v'
+Compiling module 'top'("C:\Git\TangMega138KPro\shader_muse\gowin\src\top.v":4)
+Compiling module 'Gowin_PLL'("C:\Git\TangMega138KPro\shader_muse\gowin\src\gowin_pll\gowin_pll.v":1)
+Compiling module 'Gowin_PLL_MOD'("C:\Git\TangMega138KPro\shader_muse\gowin\src\gowin_pll\gowin_pll_mod.v":11)
+Compiling module 'PLL_INIT(CLK_PERIOD=20,MULTI_FAC=15)'("C:\Git\TangMega138KPro\shader_muse\gowin\src\pll_init.v":3)
+WARN  (EX3791) : Expression size 5 truncated to fit in target size 4("C:\Git\TangMega138KPro\shader_muse\gowin\src\pll_init.v":179)
+WARN  (EX3791) : Expression size 18 truncated to fit in target size 17("C:\Git\TangMega138KPro\shader_muse\gowin\src\pll_init.v":207)
+Compiling module 'video_timing'("C:\Git\TangMega138KPro\shader_muse\gowin\src\video_timing.v":5)
+WARN  (EX3791) : Expression size 11 truncated to fit in target size 10("C:\Git\TangMega138KPro\shader_muse\gowin\src\video_timing.v":28)
+WARN  (EX3791) : Expression size 12 truncated to fit in target size 11("C:\Git\TangMega138KPro\shader_muse\gowin\src\video_timing.v":30)
+Compiling module 'test_pattern'("C:\Git\TangMega138KPro\shader_muse\gowin\src\test_pattern.v":3)
+WARN  (EX3791) : Expression size 12 truncated to fit in target size 11("C:\Git\TangMega138KPro\shader_muse\gowin\src\test_pattern.v":12)
+Compiling module 'dvi_tx'("C:\Git\TangMega138KPro\shader_muse\gowin\src\dvi_tx.v":5)
+Compiling module 'tmds_encoder'("C:\Git\TangMega138KPro\shader_muse\gowin\src\tmds_encoder.v":6)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 5("C:\Git\TangMega138KPro\shader_muse\gowin\src\tmds_encoder.v":35)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 5("C:\Git\TangMega138KPro\shader_muse\gowin\src\tmds_encoder.v":49)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 5("C:\Git\TangMega138KPro\shader_muse\gowin\src\tmds_encoder.v":52)
+ERROR (EX3907) : Parameter 'GSREN' is not defined in this module("C:\Git\TangMega138KPro\shader_muse\gowin\src\dvi_tx.v":27)
+ERROR (EX3907) : Parameter 'LSREN' is not defined in this module("C:\Git\TangMega138KPro\shader_muse\gowin\src\dvi_tx.v":27)
+ERROR (EX3907) : Parameter 'GSREN' is not defined in this module("C:\Git\TangMega138KPro\shader_muse\gowin\src\dvi_tx.v":31)
+ERROR (EX3907) : Parameter 'LSREN' is not defined in this module("C:\Git\TangMega138KPro\shader_muse\gowin\src\dvi_tx.v":31)
+Module 'dvi_tx' remains a black box due to errors in its contents("C:\Git\TangMega138KPro\shader_muse\gowin\src\dvi_tx.v":5)
+WARN  (EX2565) : Input 'init_clk' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\Git\TangMega138KPro\shader_muse\gowin\src\top.v":30)
+GowinSynthesis finish

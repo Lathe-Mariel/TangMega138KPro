@@ -38,7 +38,32 @@ module gw_gao(
     \u_sd_reader/cmd_bit_cnt[1] ,
     \u_sd_reader/cmd_bit_cnt[0] ,
     \u_sd_reader/send_active ,
-    \u_ddr3/init_calib_complete ,
+    \u_frame_writer/px_valid ,
+    \u_frame_writer/rd_active ,
+    \u_frame_writer/vin_vs_n ,
+    \u_frame_writer/vin_de ,
+    \u_frame_writer/frame_done ,
+    \u_frame_writer/wr_halt ,
+    \u_frame_writer/out_px[15] ,
+    \u_frame_writer/out_px[14] ,
+    \u_frame_writer/out_px[13] ,
+    \u_frame_writer/out_px[12] ,
+    \u_frame_writer/out_px[11] ,
+    \u_frame_writer/out_px[10] ,
+    \u_frame_writer/out_px[9] ,
+    \u_frame_writer/out_px[8] ,
+    \u_frame_writer/out_px[7] ,
+    \u_frame_writer/out_px[6] ,
+    \u_frame_writer/out_px[5] ,
+    \u_frame_writer/out_px[4] ,
+    \u_frame_writer/out_px[3] ,
+    \u_frame_writer/out_px[2] ,
+    \u_frame_writer/out_px[1] ,
+    \u_frame_writer/out_px[0] ,
+    \pass_cnt[1] ,
+    \pass_cnt[0] ,
+    pipe_rst_n,
+    sd_done,
     clk,
     tms_pad_i,
     tck_pad_i,
@@ -85,7 +110,32 @@ input \u_sd_reader/cmd_bit_cnt[2] ;
 input \u_sd_reader/cmd_bit_cnt[1] ;
 input \u_sd_reader/cmd_bit_cnt[0] ;
 input \u_sd_reader/send_active ;
-input \u_ddr3/init_calib_complete ;
+input \u_frame_writer/px_valid ;
+input \u_frame_writer/rd_active ;
+input \u_frame_writer/vin_vs_n ;
+input \u_frame_writer/vin_de ;
+input \u_frame_writer/frame_done ;
+input \u_frame_writer/wr_halt ;
+input \u_frame_writer/out_px[15] ;
+input \u_frame_writer/out_px[14] ;
+input \u_frame_writer/out_px[13] ;
+input \u_frame_writer/out_px[12] ;
+input \u_frame_writer/out_px[11] ;
+input \u_frame_writer/out_px[10] ;
+input \u_frame_writer/out_px[9] ;
+input \u_frame_writer/out_px[8] ;
+input \u_frame_writer/out_px[7] ;
+input \u_frame_writer/out_px[6] ;
+input \u_frame_writer/out_px[5] ;
+input \u_frame_writer/out_px[4] ;
+input \u_frame_writer/out_px[3] ;
+input \u_frame_writer/out_px[2] ;
+input \u_frame_writer/out_px[1] ;
+input \u_frame_writer/out_px[0] ;
+input \pass_cnt[1] ;
+input \pass_cnt[0] ;
+input pipe_rst_n;
+input sd_done;
 input clk;
 input tms_pad_i;
 input tck_pad_i;
@@ -131,7 +181,32 @@ wire \u_sd_reader/cmd_bit_cnt[2] ;
 wire \u_sd_reader/cmd_bit_cnt[1] ;
 wire \u_sd_reader/cmd_bit_cnt[0] ;
 wire \u_sd_reader/send_active ;
-wire \u_ddr3/init_calib_complete ;
+wire \u_frame_writer/px_valid ;
+wire \u_frame_writer/rd_active ;
+wire \u_frame_writer/vin_vs_n ;
+wire \u_frame_writer/vin_de ;
+wire \u_frame_writer/frame_done ;
+wire \u_frame_writer/wr_halt ;
+wire \u_frame_writer/out_px[15] ;
+wire \u_frame_writer/out_px[14] ;
+wire \u_frame_writer/out_px[13] ;
+wire \u_frame_writer/out_px[12] ;
+wire \u_frame_writer/out_px[11] ;
+wire \u_frame_writer/out_px[10] ;
+wire \u_frame_writer/out_px[9] ;
+wire \u_frame_writer/out_px[8] ;
+wire \u_frame_writer/out_px[7] ;
+wire \u_frame_writer/out_px[6] ;
+wire \u_frame_writer/out_px[5] ;
+wire \u_frame_writer/out_px[4] ;
+wire \u_frame_writer/out_px[3] ;
+wire \u_frame_writer/out_px[2] ;
+wire \u_frame_writer/out_px[1] ;
+wire \u_frame_writer/out_px[0] ;
+wire \pass_cnt[1] ;
+wire \pass_cnt[0] ;
+wire pipe_rst_n;
+wire sd_done;
 wire clk;
 wire tms_pad_i;
 wire tck_pad_i;
@@ -206,9 +281,9 @@ gw_con_top  u_icon_top(
 
 ao_top_0  u_la0_top(
     .control(control0[9:0]),
-    .trig0_i(\u_ddr3/init_calib_complete ),
+    .trig0_i(\u_frame_writer/px_valid ),
     .trig2_i({\u_sd_reader/state[3] ,\u_sd_reader/state[2] ,\u_sd_reader/state[1] ,\u_sd_reader/state[0] }),
-    .data_i({sd_cmd,sd_dat,sd_cs_n,\u_sd_reader/rx_byte_ready ,\u_sd_reader/state[3] ,\u_sd_reader/state[2] ,\u_sd_reader/state[1] ,\u_sd_reader/state[0] ,\u_sd_reader/cmd_sent ,\u_sd_reader/read_req ,\u_sd_reader/rx_byte[7] ,\u_sd_reader/rx_byte[6] ,\u_sd_reader/rx_byte[5] ,\u_sd_reader/rx_byte[4] ,\u_sd_reader/rx_byte[3] ,\u_sd_reader/rx_byte[2] ,\u_sd_reader/rx_byte[1] ,\u_sd_reader/rx_byte[0] ,\u_sd_reader/data_mode ,\u_sd_reader/r1_mode ,\u_sd_reader/rx_sr[7] ,\u_sd_reader/rx_sr[6] ,\u_sd_reader/rx_sr[5] ,\u_sd_reader/rx_sr[4] ,\u_sd_reader/rx_sr[3] ,\u_sd_reader/rx_sr[2] ,\u_sd_reader/rx_sr[1] ,\u_sd_reader/rx_sr[0] ,\u_sd_reader/rx_flag ,\u_sd_reader/rx_bit_cnt[2] ,\u_sd_reader/rx_bit_cnt[1] ,\u_sd_reader/rx_bit_cnt[0] ,\u_sd_reader/cmd_bit_cnt[5] ,\u_sd_reader/cmd_bit_cnt[4] ,\u_sd_reader/cmd_bit_cnt[3] ,\u_sd_reader/cmd_bit_cnt[2] ,\u_sd_reader/cmd_bit_cnt[1] ,\u_sd_reader/cmd_bit_cnt[0] ,\u_sd_reader/send_active }),
+    .data_i({sd_cmd,sd_dat,sd_cs_n,\u_sd_reader/rx_byte_ready ,\u_sd_reader/state[3] ,\u_sd_reader/state[2] ,\u_sd_reader/state[1] ,\u_sd_reader/state[0] ,\u_sd_reader/cmd_sent ,\u_sd_reader/read_req ,\u_sd_reader/rx_byte[7] ,\u_sd_reader/rx_byte[6] ,\u_sd_reader/rx_byte[5] ,\u_sd_reader/rx_byte[4] ,\u_sd_reader/rx_byte[3] ,\u_sd_reader/rx_byte[2] ,\u_sd_reader/rx_byte[1] ,\u_sd_reader/rx_byte[0] ,\u_sd_reader/data_mode ,\u_sd_reader/r1_mode ,\u_sd_reader/rx_sr[7] ,\u_sd_reader/rx_sr[6] ,\u_sd_reader/rx_sr[5] ,\u_sd_reader/rx_sr[4] ,\u_sd_reader/rx_sr[3] ,\u_sd_reader/rx_sr[2] ,\u_sd_reader/rx_sr[1] ,\u_sd_reader/rx_sr[0] ,\u_sd_reader/rx_flag ,\u_sd_reader/rx_bit_cnt[2] ,\u_sd_reader/rx_bit_cnt[1] ,\u_sd_reader/rx_bit_cnt[0] ,\u_sd_reader/cmd_bit_cnt[5] ,\u_sd_reader/cmd_bit_cnt[4] ,\u_sd_reader/cmd_bit_cnt[3] ,\u_sd_reader/cmd_bit_cnt[2] ,\u_sd_reader/cmd_bit_cnt[1] ,\u_sd_reader/cmd_bit_cnt[0] ,\u_sd_reader/send_active ,\u_frame_writer/px_valid ,\u_frame_writer/rd_active ,\u_frame_writer/vin_vs_n ,\u_frame_writer/vin_de ,\u_frame_writer/frame_done ,\u_frame_writer/wr_halt ,\u_frame_writer/out_px[15] ,\u_frame_writer/out_px[14] ,\u_frame_writer/out_px[13] ,\u_frame_writer/out_px[12] ,\u_frame_writer/out_px[11] ,\u_frame_writer/out_px[10] ,\u_frame_writer/out_px[9] ,\u_frame_writer/out_px[8] ,\u_frame_writer/out_px[7] ,\u_frame_writer/out_px[6] ,\u_frame_writer/out_px[5] ,\u_frame_writer/out_px[4] ,\u_frame_writer/out_px[3] ,\u_frame_writer/out_px[2] ,\u_frame_writer/out_px[1] ,\u_frame_writer/out_px[0] ,\pass_cnt[1] ,\pass_cnt[0] ,pipe_rst_n,sd_done}),
     .clk_i(clk)
 );
 
